@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} - WIL Application Tracker{% endblock %}
+
+{% block content %}
+<h1>{{ heading }}</h1>
+
+<form method="post" class="card form" novalidate>
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+  <div class="field">
+    <label for="company">Company *</label>
+    <input id="company" name="company" type="text" maxlength="100" required
+           value="{{ data.company }}" {% if errors.company %}aria-invalid="true"{% endif %}>
+    {% if errors.company %}<p class="error">{{ errors.company }}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="role">Role *</label>
+    <input id="role" name="role" type="text" maxlength="100" required
+           placeholder="e.g. Network Technician Trainee"
+           value="{{ data.role }}" {% if errors.role %}aria-invalid="true"{% endif %}>
+    {% if errors.role %}<p class="error">{{ errors.role }}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="location">Location</label>
+    <input id="location" name="location" type="text" maxlength="100"
+           placeholder="e.g. Johannesburg"
+           value="{{ data.location or '' }}" {% if errors.location %}aria-invalid="true"{% endif %}>
+    {% if errors.location %}<p class="error">{{ errors.location }}</p>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="status">Status *</label>
+    <select id="status" name="status" {% if errors.status %}aria-invalid="true"{% endif %}>
+      {% for s in statuses %}
+        <option value="{{ s }}" {% if data.status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    {% if errors.status %}<p class="error">{{ errors.status }}</p>{% endif %}
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="applied_on">Date applied</label>
+      <input id="applied_on" name="applied_on" type="date"
+             value="{{ data.applied_on or '' }}" {% if errors.applied_on %}aria-invalid="true"{% endif %}>
+      {% if errors.applied_on %}<p class="error">{{ errors.applied_on }}</p>{% endif %}
+    </div>
+    <div class="field">
+      <label for="follow_up_on">Follow up on</label>
+      <input id="follow_up_on" name="follow_up_on" type="date"
+             value="{{ data.follow_up_on or '' }}" {% if errors.follow_up_on %}aria-invalid="true"{% endif %}>
+      {% if errors.follow_up_on %}<p class="error">{{ errors.follow_up_on }}</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" rows="4" maxlength="1000"
+              placeholder="Contact person, requirements, interview details...">{{ data.notes or '' }}</textarea>
+    {% if errors.notes %}<p class="error">{{ errors.notes }}</p>{% endif %}
+  </div>
+
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{{ 'Save changes' if editing else 'Add application' }}</button>
+    <a class="btn" href="{{ url_for('index') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
